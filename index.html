@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayam Mail</title>
+
+    <style>
+        /* Global */
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffffff; /* putih */
+            color: #1f1f1f; /* teks hitam */
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* PENTING */
+            background: #0c5228;
+            padding: 16px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* LOGO */
+        .navbar .logo {
+            color: #ffeb8a;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* NAV LINKS */
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            margin: auto; /* bikin menu tetap di tengah */
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .navbar a:hover {
+            color: #ffeb8a;
+        }
+
+        /* HAMBURGER */
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .navbar {
+                justify-content: space-between;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -260px;           /* sembunyi di kanan */
+                width: 250px;            /* TIDAK FULL */
+                height: 100vh;
+                background:#0c5228;
+                flex-direction: column;
+                padding-top: 80px;
+                transition: right 0.3s ease;
+                gap: 0;
+            }
+
+            .nav-links a {
+                padding: 15px 20px;
+                border-bottom: 1px solid rgba(255,255,255,0.2);
+                text-align: left;
+            }
+
+            .nav-links.active {
+                right: 0; /* muncul */
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .logo {
+                position: static;
+            }
+        }
+
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #0c5228, #1fc15b); /* tetap hijau */
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .btn-hero {
+            background: #ffe257;
+            padding: 12px 25px;
+            border-radius: 8px;
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn-hero:hover {
+            background: #f1c933;
+        }
+
+        /* SECTION */
+        section {
+            padding: 80px 20px;
+            text-align: center;
+            background: white;
+        }
+
+        h2 {
+            font-size: 34px;
+            margin-bottom: 40px;
+            font-weight: bold;
+            color: #0c5228; /* hijau gelap */
+        }
+
+        /* CARD */
+        .card {
+            background: linear-gradient(135deg, #0c5228, #1fc15b); /* hijau muda lembut */
+            border: 1px solid #c7e9d5;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            color: #ffffff; /* teks */
+        }
+
+        /* LAYANAN */
+        .layanan-card h3 {
+            color: #aebbb4; /* hijau cerah */
+        }
+
+        /* KONTAK */
+        .kontak-form input,
+        .kontak-form textarea {
+            background: #ffffff;
+            border: 1px solid #c7e9d5;
+        }
+
+        .kontak-form button {
+            background: #0d7a3d;
+            color: white;
+        }
+
+        .kontak-form button:hover {
+            background: #0b6834;
+        }
+
+        /* TENTANG */
+        .tentang-text h3 {
+            color: #0d7a3d;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #0c5228;
+            padding: 40px 20px;
+            text-align: center;
+            color: #e4ffe7;
+        }
+
+        .footer h3 {
+            color: #ffe671;
+        }
+
+        .footer a {
+            color: #ffd25e;
+        }
+
+        /* MENU */
+        .menu-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .menu-card {
+            width: 260px;
+            background: #0d7a3d;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            border: 1px solid #d8eadf;
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .menu-card .menu-info {
+            padding: 15px;
+            text-align: left;
+        }
+
+        .menu-card h3 {
+            margin: 0;
+            color: #ffffff;
+        }
+
+        .menu-card p {
+            margin-top: 6px;
+            font-weight: bold;
+            color: #1e1e1e;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">Toko Ayam Mail</div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#layanan">Layanan</a>
+            <a href="#menu">Menu</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#kontak">Kontak</a>
+        </div>
+
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div>
+            <h1>Ayam Segar & Berkualitas</h1>
+            <p>Kami menyediakan ayam potong segar, higienis, dan 100% halal.</p>
+            <a href="#layanan" class="btn-hero">Lihat Produk</a>
+        </div>
+    </section>
+
+    <!-- LAYANAN -->
+    <section id="layanan">
+        <h2>Layanan Kami</h2>
+
+        <div class="layanan-container">
+
+            <div class="card layanan-card">
+                <h3>Ayam Potong Segar</h3>
+                <p>Ayam disembelih setiap hari, higienis, dan berkualitas tinggi.</p>
+            </div>
+
+            <div class="card layanan-card">
+                <h3>Ayam Bumbu Siap Masak</h3>
+                <p>Aneka pilihan ayam berbumbu siap masak.</p>
+            </div>
+
+            <div class="card layanan-card">
+                <h3>Pengiriman ke Rumah</h3>
+                <p>Kirim cepat & aman langsung ke rumah Anda.</p>
+            </div>
+
+            <div class="card layanan-card">
+                <h3>Ayam Fillet</h3>
+                <p>Irisan tanpa tulang, cocok untuk steak & grill.</p>
+            </div>
+
+            <div class="card layanan-card">
+                <h3>Ayam Utuh Jumbo</h3>
+                <p>Cocok untuk acara, BBQ, dan keluarga besar.</p>
+            </div>
+
+            <div class="card layanan-card">
+                <h3>Potong Sesuai Permintaan</h3>
+                <p>8 potong, 12 potong, sayap saja, paha saja, dll.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu">
+        <h2>Menu Ayam Kami</h2>
+
+        <div class="menu-container">
+
+            <div class="menu-card">
+                <img src="ayam mail.jpg" alt="Dada Ayam">
+                <div class="menu-info">
+                    <h3>Dada Ayam</h3>
+                    <p>Rp 38.000 / ekor</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="ayam mail.jpg" alt="Paha Ayam">
+                <div class="menu-info">
+                    <h3>Paha Ayam</h3>
+                    <p>Rp 55.000 / 500g</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="ayam mail.jpg" alt="Sayap Ayam">
+                <div class="menu-info">
+                    <h3>Sayap Ayam</h3>
+                    <p>Rp 32.000 / 1 kg</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="ayam mail.jpg" alt="Kaki Ayam">
+                <div class="menu-info">
+                    <h3>Kaki Ayam</h3>
+                    <p>Rp 35.000 / 1 kg</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="ayam mail.jpg" alt="Kepala Ayam">
+                <div class="menu-info">
+                    <h3>Kepala Ayam</h3>
+                    <p>Rp 25.000 / pack</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section id="tentang">
+        <h2>Tentang Kami</h2>
+
+        <div class="tentang-container">
+
+            <div class="tentang-text card">
+                <h3>Siapa Kami?</h3>
+                <p>Kami berdiri sejak tahun 2015 dan telah melayani ribuan pelanggan setiap bulannya.</p>
+                <p>Ayam selalu segar, higienis, dan diproses secara profesional.</p>
+                <p>Melayani rumah tangga, UMKM, restoran, hingga acara besar.</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak">
+        <h2>Kontak Kami</h2>
+
+        <div class="kontak-container">
+
+            <div class="card kontak-info">
+                <h3>Informasi Toko</h3>
+                <p><strong>Alamat:</strong> Jl. Durian runtuh No. 22</p>
+                <p><strong>Telepon:</strong> 0812-3456-7890</p>
+                <p><strong>Email:</strong> tokoayam@gmail.com</p>
+                <p><strong>Instagram:</strong> ayam_mail_123</p>
+                <p><strong>Jam:</strong> 07.00 - 21.00 WIB</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h3>Toko Ayam Mail</h3>
+        <p>Ayam Segar • Halal • Berkualitas • Pengiriman Cepat</p>
+        <p>Alamat: Jl. Kampung durian runtuh No. 22 • Telp: 0812-3456-7890</p>
+        <p>Email: <a href="mailto:tokoayam@gmail.com">tokoayam@gmail.com</a></p>
+        <br>
+        <p>&copy; 2025 Toko Ayam Mail — Semua Hak Dilindungi</p>
+    </footer>
+
+    <script src="mail.js"></script>
+</body>
+</html>
